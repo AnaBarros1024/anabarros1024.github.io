@@ -1,3 +1,4 @@
+# [View live page](https://anabarros1024.github.io/trotinete/listagem_produtos/index.html)
 # github stuff
 1. [vid - baby steps guide for page hosting on github](https://youtu.be/o5g-lUuFgpg?si=IY351B_K5bnUBQK9)
 # Análise de utilizadores e tarefas 12.5%
