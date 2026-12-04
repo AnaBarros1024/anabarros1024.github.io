@@ -1,4 +1,4 @@
-# [View live page](https://anabarros1024.github.io/trotinete/listagem_produtos/index.html)
+# [View live page](https://anabarros1024.github.io/trotinete/)
 # github stuff
 1. [vid - baby steps guide for page hosting on github](https://youtu.be/o5g-lUuFgpg?si=IY351B_K5bnUBQK9)
 2. ver se tem problemas com a file que estava hidden (node_modules/.package-lock.json -> node_modules/package-lock.json)
