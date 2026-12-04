@@ -1,0 +1,234 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js' //orbit
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js' //para ver objetos 3D do blender type shi
+
+//8. CENA INICIAL
+let cena = new THREE.Scene()
+//let camara = new THREE.PerspectiveCamera( 70, 800 / 600, 0.1, 500 )//substituir os valores estaticos pelo tamanho total da janela
+let camara = new THREE.PerspectiveCamera( 70, 800 / 600, 0.1, 500 ) //FOV, aspect ratio, 500?? dunno
+let meuCanvas = document.getElementById( 'meuCanvas' )
+let renderer = new THREE.WebGLRenderer( { canvas: meuCanvas } )
+//document.body.appendChild( renderer.domElement ) //replaced pelo canva
+//renderer.setSize( 800, 600 ) //substituir os valores estaticos pelo tamanho total da janela
+renderer.setSize( 800 , 600 ) //alterar para img nao ficar weirdly stretched
+renderer.shadowMap.enabled = true //ver se funfa 4
+
+//posicao da camera
+camara.position.set(6, 4, 7)
+
+//11. CONTROLOS DE NAVEGAÇÃO 
+let controlos = new OrbitControls( camara, renderer.domElement )
+
+//10. GRELHA DE REFERÊNCIA
+let grelha = new THREE.GridHelper()
+cena.add( grelha )
+
+//14. ILUMINAÇÃO  //TEM DIFERENCA COLOCAR A LUZ ANTES OU DEPOIS DE MOSTRAR A CENA????
+const luzDirecional = new THREE.PointLight( "white" ); //point light?
+luzDirecional.position.set( 5, 3, 5 ); //aponta na direção de (0, 0, 0)
+luzDirecional.intensity= 30
+luzDirecional.castShadow = true //ver se funfa
+
+//6.2 criar relocio e mixer
+//construtores globais
+//PORQUE QUE NAO DA
+let relogio = new THREE.Clock() //se trocar de Clock() para Timer() a animacao para de funcionar
+let misturador =  new THREE.AnimationMixer(cena)
+let animationClip = THREE.AnimationClip
+
+let clipe = null //para nao der erro de not defined
+let acao = null
+let acao2 = null //tem como associar 2 animacoes a mesma variavel/objeto
+
+let btn_play = document.getElementById('btn_play')
+let btn_pause = document.getElementById('btn_pause')
+let btn_stop = document.getElementById('btn_stop')
+let btn_reverse = document.getElementById('btn_reverse')
+let menu_loop = document.getElementById('menu_loop')
+
+//globais supostamente -> nao usei flags pq ninguem liga pra otimizacao lol
+let flag_play = false //inicializar tudo a false bc y not
+let flag_pause = false
+let flag_stop = false
+let flag_reverse = false
+let is_paused = false //comeca parado
+let timeScale = 1 //default comeca a 1
+let contaIteracoesDoLoad = 0 //debug
+
+let carregador = new GLTFLoader()
+carregador.load(
+ './blender/ficheiro_gltf/cena-rotZ-LocY-LocZ.gltf', //alterar para dar match ao caminho certo
+ function ( gltf ) {
+ cena.add( gltf.scene )
+    //contaIteracoesDoLoad++ //debug
+        clipe = THREE.AnimationClip.findByName( gltf.animations, 'LocY' ) //ver se funfa
+        acao = misturador.clipAction( clipe )
+        //acao.play() //associar ao botao
+        misturador.update( relogio.getDelta() )
+
+        clipe = THREE.AnimationClip.findByName( gltf.animations, 'RotZ' ) //ver se funfa
+        acao2 = misturador.clipAction( clipe )
+        //acao2.play() //associar ao botao
+        misturador.update( relogio.getDelta() )
+
+        //preguica de fazer a ultima animacao
+
+        /*
+        //nao precisa pois nao defini frame rate
+        delta += relogio.getDelta()
+        if (delta < latencia_minima)
+        return;
+        misturador.update(Math.floor(delta / latencia_minima)* latencia_minima)
+        renderer.render(cena, camara)
+        delta = delta % latencia_minima
+        */
+
+    
+ }
+)
+
+
+//funcionalidade botoes funcoes
+/*
+//nao funfa mas ta la a ideia
+function fbtn_inverter_flag(flag) { //ver se funfa
+    flag = !flag //ver se funfa
+}
+btn_play.addEventListener('click', fbtn_inverter_flag(flag_play)) //AO CHAMAR A FUNCAO NAO COLOCAMOS OS PARENTESES
+*/
+
+//so mexem com as vars que comecam com "flag_" -> is_paused deve ser mudado dentro da funcao animar
+function fbtn_play() { //ver se funfa //debug
+    //flag_play = true //inverte flag -> nao vou mais usar flag ig
+    //mal otimizado but who cares
+    //todo fazer aqui em vez de dentro do animar()
+    acao.paused = false
+    acao2.paused = false
+    acao.play() //ver de funfa -> mesmo se fizer stop logo depois de um pause nao ha "problemas de interruptor"
+    acao2.play()
+    //da para usar reset() para repor animacao ao estado inicial
+}
+btn_play.addEventListener('click', fbtn_play)
+
+function fbtn_pause() { //ver se funfa //debug
+    //flag_pause = true //inverte flag
+    acao.paused = true
+    acao2.paused = true
+}
+btn_pause.addEventListener('click', fbtn_pause)
+
+function fbtn_stop() { //ver se funfa //debug
+    //flag_stop = true //inverte flag
+    acao.stop()
+    acao2.stop()
+}
+btn_stop.addEventListener('click', fbtn_stop)
+
+function fbtn_reverse() { //ver se funfa //debug
+    if (timeScale == -1) {
+        timeScale = 1
+        acao.timeScale = timeScale
+        acao2.timeScale = timeScale
+    } else if (timeScale == 1) {
+        timeScale = -1
+        acao.timeScale = timeScale
+        acao2.timeScale = timeScale
+    }
+    console.log(flag_reverse) //debug
+    flag_reverse = !flag_reverse //inverte flag
+        
+}
+btn_reverse.addEventListener('click', fbtn_reverse)
+
+//this.value = '1'
+function fmenu_loop() {
+    switch (this.value) { //ver se eh assim a sintaxe de switch https://www.w3schools.com/js/js_switch.asp
+        case '1' :
+            acao.setLoop(THREE.LoopOnce)
+            acao2.setLoop(THREE.LoopOnce)
+            acao.clampWhenFinished = true
+            acao2.clampWhenFinished = true
+            break
+        case '2':
+            acao.setLoop(THREE.LoopRepeat)
+            acao2.setLoop(THREE.LoopRepeat)
+            acao.clampWhenFinished = false
+            acao2.clampWhenFinished = false
+            break
+        case '3':
+            acao.setLoop(THREE.LoopPingPong)
+            acao2.setLoop(THREE.LoopPingPong)
+            acao.clampWhenFinished = false
+            acao2.clampWhenFinished = false
+            break
+    }
+}
+menu_loop.addEventListener('change',fmenu_loop) //syntax: https://stackoverflow.com/questions/29269948/trigger-event-when-selecting-in-a-dropdown-javascript-eventlistener
+
+cena.add( luzDirecional );
+
+function animar() {
+    contaIteracoesDoLoad++ //debug
+    requestAnimationFrame( animar )
+    renderer.render( cena, camara )
+    misturador.update( relogio.getDelta() ) //ver se eh para colocar aqui
+    //flags aqui pois eh esse que atualiza
+    /*
+    if (flag_play) {
+        if (is_paused) {
+            acao.paused = false
+            acao2.paused = false
+            is_paused = false
+        } else { //problemas TODO
+            acao.play() //ver de funfa -> mesmo se fizer stop logo depois de um pause nao ha "problemas de interruptor"
+            acao2.play()
+        }
+        
+        console.log(flag_play) //debug
+        flag_play = false
+    }
+    if (!is_paused && flag_pause) { //se clicar para pausar e ainda nao estiver pausado
+        acao.paused = true //ver se ao clicar play a animacao reinicia ou nao, se reiniciar temos problemas
+        acao2.paused = true
+        flag_pause = false
+        is_paused = true //pausa
+        console.log(flag_pause) //debug
+        console.log(is_paused) //debug
+    }
+    if (flag_stop) {
+        acao.stop() //ver de funfa
+        acao2.stop()
+        
+        //se fizer com que o botao play invoque sempre o play(), independentemente do is_paused -> nao ha problemas de clicar 2x
+        if (is_paused) { //para nao ter de clicar 2 vezes no proximo play
+            acao.paused = false
+            acao2.paused = false
+            is_paused = false
+        }
+        
+        console.log(flag_stop) //debug
+        flag_stop = false
+    }
+    if (flag_reverse) {
+        if (timeScale == -1) {
+            timeScale = 1
+            acao.timeScale = timeScale
+            acao2.timeScale = timeScale
+        } else if (timeScale == 1) {
+            timeScale = -1
+            acao.timeScale = timeScale
+            acao2.timeScale = timeScale
+        }
+        console.log(flag_reverse) //debug
+        flag_reverse = false
+    }
+    */
+}
+animar()
+
+//console.log(cena) //para ver hierarquia
+console.log(flag_play) //para ver o estado das flags
+console.log(flag_pause)
+console.log(flag_stop)
+console.log(flag_reverse)
+console.log(contaIteracoesDoLoad) //debug
