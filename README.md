@@ -55,8 +55,8 @@ objetivos:
 
 # Entrega do projeto
 ## Materiais a entregar
-1. questionario AUT em pdf
-2. ficheiro Figma (.fig) que contenha o Protótipo de Alta-Fidelidade
+1. questionario AUT em pdf (e link no relatorio)
+2. ficheiro Figma (.fig) que contenha o Protótipo de Alta-Fidelidade(e link no relatorio)
 3. ficheiro(s) de trabalho em formato nativo do Blender (.blend) que contenha(m) as animações/simulações efetuadas
 4. pasta que contenha todos os ficheiros necessários à correta utilização da interface web 3D (exceto a pasta “node_modules”)
 	1. a interface 3D deve funcionar sem problemas independentemente do local do servidor (virtual) onde for colocada;
