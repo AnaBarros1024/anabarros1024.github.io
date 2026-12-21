@@ -4,110 +4,179 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VoltX — Catálogo de Trotinetes Elétricas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>:root { --bs-primary: #2563EB; --bs-primary-rgb: 37, 99, 235; }</style>
 </head>
 <body>
-    <header>
-        <a href="index.html">voltx</a>
-        <nav>
-            <a href="index.html">Trotinetes</a>
-            <a href="#acessorios">Acessórios</a>
-            <a href="#sobre">Sobre nós</a>
-            <a href="#ajuda">Ajuda</a>
-        </nav>
-        <div>
-            <button type="button">Encontra a tua trotinete</button>
-            <button type="button" id="btn-abrir-carrinho">
-                Carrinho(<span id="contador-carrinho">0</span>)
-            </button>
+    <header class="border-bottom bg-white py-3 mb-4">
+        <div class="container px-3 px-md-5 d-flex justify-content-between align-items-center">
+            <a href="index.html" class="fw-bold fs-4 text-decoration-none text-dark">voltx</a>
+            <nav class="d-flex gap-4">
+                <a href="index.html" class="text-decoration-none text-primary fw-semibold">Trotinetes</a>
+                <a href="#acessorios" class="text-decoration-none text-secondary">Acessórios</a>
+                <a href="#sobre" class="text-decoration-none text-secondary">Sobre Nós</a>
+                <a href="#ajuda" class="text-decoration-none text-secondary">Ajuda</a>
+            </nav>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-primary btn-sm">Encontra a tua trotinete</button>
+                <button type="button" id="btn-abrir-carrinho" class="btn btn-primary btn-sm">Carrinho (<span id="contador-carrinho">0</span>)
+                </button>
+            </div>
         </div>
     </header>
-    <main>
+    <main class="container px-3 px-md-5">
         <!-- Cabeçalho da secção principal -->
-        <section>
-            <h1>A tua cidade. O teu ritmo</h1>
-            <p>Menos trânsito, mais liberdade. Explora os nossos modelos e personaliza a tua trotinete em 3D.</p>
-            <p>Envio grátis em todas as encomendas</p>
+        <section class="mb-4">
+            <h1 class="fw-bold">A tua cidade. O teu ritmo.</h1>
+            <p class="text-muted mb-1">Menos trânsito, mais liberdade. Explora os nossos modelos e personaliza a tua trotinete
+                em 3D.</p>
+            <small class="text-primary fw-semibold">Envio grátis em todas as encomendas</small>
         </section>
         <!-- Barra de Pesquisa, Filtros e Ordenação -->
-        <section>
-            <input type="text" id="input-pesquisa" placeholder="Pesquisar modelos...">
-            <div id="filtros-categoria">
-                <button type="button" data-categoria="todas">Todos os modelos</button>
-                <button type="button" data-categoria="longa-autonomia">Longa Autonomia</button>
-                <button type="button" data-categoria="urbana">Urbana</button>
-                <button type="button" data-categoria="desportiva">Desportiva</button>
+        <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <input type="text" id="input-pesquisa" class="form-control w-auto" placeholder="Pesquisar modelos...">
+        
+            <div id="filtros-categoria" class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-primary btn-sm" data-categoria="todas">Todos os modelos</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-categoria="longa-autonomia">Longa
+                    Autonomia</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-categoria="urbana">Urbana</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-categoria="desportiva">Desportiva</button>
             </div>
-            <label for="ordenar">Ordenar por:</label>
-            <select id="ordenar">
-                <option value="destaques">Destaques</option>
-                <option value="preco-asc">Preço: Menor para o Maior</option>
-                <option value="preco-desc">Preço: Maior para o Menor</option>
-            </select>
+        
+            <div class="d-flex align-items-center gap-2">
+                <label for="ordenar" class="form-label mb-0 text-nowrap">Ordenar por:</label>
+                <select id="ordenar" class="form-select form-select-sm">
+                    <option value="destaques">Destaques</option>
+                    <option value="preco-asc">Preço: Menor para Maior</option>
+                    <option value="preco-desc">Preço: Maior para Menor</option>
+                </select>
+            </div>
         </section>
-        <section id="grelha-produtos">
-            <article class="cartao-produto" data-nome="volt one" data-categoria="urbana" data-preco="599">
-                <span>Mais vendido</span>
-                <img src="assets/trotinete.png" alt="Trotinete Volt One" width="250">
-                <h2>Volt One</h2>
-                <p>O topo do dia a dia.</p>
-                <p>Autonomia 30 km • 25 km/h</p>
-                <p><strong>599€</strong></p>
-                <a href="detalhe-produto/index.html?modelo=volt-one">Ver em 3D</a>
-            </article>
-            <article class="cartao-produto" data-nome="volt city" data-categoria="urbana" data-preco="699">
-                <img src="assets/trotinete2.png" alt="Trotinete Volt City" width="250">
-                <h2>Volt City</h2>
-                <p>Feita para a energia da cidade.</p>
-                <p>Autonomia 40 km • 25 km/h</p>
-                <p><strong>699€</strong></p>
-                <a href="detalhe-produto/index.html?modelo=volt-city">Ver em 3D</a>
-            </article>
-            <article class="cartao-produto" data-nome="volt air" data-categoria="urbana" data-preco="599">
-                <span>Leve</span>
-                <img src="assets/trotinete3.png" alt="Trotinete Volt Air" width="250">
-                <h2>Volt Air</h2>
-                <p>Leve e ágil. Guardada num instante.</p>
-                <p>Autonomia 25 km • 25 km/h</p>
-                <p><strong>599€</strong></p>
-                <a href="detalhe-produto/index.html?modelo=volt-air">Ver em 3D</a>
-            </article>
-            <article class="cartao-produto" data-nome="volt horizon" data-categoria="longa-autonomia" data-preco="899">
-                <span>Longa Autonomia</span>
-                <img src="assets/trotinete4.png" alt="Trotinete Volt Horizon" width="250">
-                <h2>Volt Horizon</h2>
-                <p>Para viagens mais longas.</p>
-                <p>Autonomia 65 km • 25 km/h</p>
-                <p><strong>899€</strong></p>
-                <a href="detalhe-produto/index.html?modelo=volt-horizon">Ver em 3D</a>
-            </article>
-            <article class="cartao-produto" data-nome="volt sport" data-categoria="desportiva" data-preco="1099">
-                <img src="assets/trotinete5.png" alt="Trotinete Volt Sport" width="250">
-                <h2>Volt Sport</h2>
-                <p>Potência e controlo em cada curva.</p>
-                <p>Autonomia 55 km • 35 km/h</p>
-                <p><strong>1.099€</strong></p>
-                <a href="detalhe-produto/index.html?modelo=volt-sport">Ver em 3D</a>
-            </article>
-            <article class="cartao-produto" data-nome="volt max" data-categoria="longa-autonomia" data-preco="1399">
-                <span>Novidade</span>
-                <img src="assets/trotinete6.png" alt="Trotinete Volt Max" width="250">
-                <h2>Volt Max</h2>
-                <p>A nossa viagem de sonho.</p>
-                <p>Autonomia 80 km • 40 km/h</p>
-                <p><strong>1.399€</strong></p>
-                <a href="detalhe-produto/index.html?modelo=volt-max">Ver em 3D</a>
-            </article>
+        <section id="grelha-produtos" class="row g-4">
+            <!-- Produto 1 -->
+            <div class="col-12 col-md-6 col-lg-4 cartao-produto" data-nome="volt one" data-categoria="urbana" data-preco="499">
+                <article class="card h-100 shadow-sm p-3">
+                    <span class="badge bg-primary align-self-start mb-2">Mais vendido</span>
+                    <img src="assets/trotinete.png" class="card-img-top object-fit-contain" alt="Trotinete Volt One"
+                        height="180">
+                    <div class="card-body d-flex flex-column px-0 pb-0">
+                        <h2 class="h5 fw-bold">Volt One</h2>
+                        <p class="text-muted small">O topo do dia a dia.</p>
+                        <p class="small mb-2">Autonomia 30 km • 25 km/h</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+                            <strong class="fs-5">599€</strong>
+                            <a href="detalhe-produto/index.html?modelo=volt-one" class="btn btn-primary btn-sm">Ver em 3D</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        
+            <!-- Produto 2 -->
+            <div class="col-12 col-md-6 col-lg-4 cartao-produto" data-nome="volt city" data-categoria="urbana" data-preco="699">
+                <article class="card h-100 shadow-sm p-3">
+                    <img src="assets/trotinete2.png" class="card-img-top object-fit-contain" alt="Trotinete Volt City"
+                        height="180">
+                    <div class="card-body d-flex flex-column px-0 pb-0">
+                        <h2 class="h5 fw-bold">Volt City</h2>
+                        <p class="text-muted small">Feita para a energia da cidade.</p>
+                        <p class="small mb-2">Autonomia 40 km • 25 km/h</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+                            <strong class="fs-5">699€</strong>
+                            <a href="detalhe-produto/index.html?modelo=volt-city" class="btn btn-primary btn-sm">Ver em 3D</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        
+            <!-- Produto 3 -->
+            <div class="col-12 col-md-6 col-lg-4 cartao-produto" data-nome="volt air" data-categoria="urbana" data-preco="599">
+                <article class="card h-100 shadow-sm p-3">
+                    <span class="badge bg-info text-dark align-self-start mb-2">Leve</span>
+                    <img src="assets/trotinete3.png" class="card-img-top object-fit-contain" alt="Trotinete Volt Air"
+                        height="180">
+                    <div class="card-body d-flex flex-column px-0 pb-0">
+                        <h2 class="h5 fw-bold">Volt Air</h2>
+                        <p class="text-muted small">Leve e ágil. Guardada num instante.</p>
+                        <p class="small mb-2">Autonomia 25 km • 25 km/h</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+                            <strong class="fs-5">599€</strong>
+                            <a href="detalhe-produto/index.html?modelo=volt-air" class="btn btn-primary btn-sm">Ver em 3D</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        
+            <!-- Produto 4 -->
+            <div class="col-12 col-md-6 col-lg-4 cartao-produto" data-nome="volt horizon" data-categoria="longa-autonomia"
+                data-preco="899">
+                <article class="card h-100 shadow-sm p-3">
+                    <span class="badge bg-primary align-self-start mb-2">Longa Autonomia</span>
+                    <img src="assets/trotinete4.png" class="card-img-top object-fit-contain" alt="Trotinete Volt Horizon"
+                        height="180">
+                    <div class="card-body d-flex flex-column px-0 pb-0">
+                        <h2 class="h5 fw-bold">Volt Horizon</h2>
+                        <p class="text-muted small">Para viagens mais longas.</p>
+                        <p class="small mb-2">Autonomia 65 km • 25 km/h</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+                            <strong class="fs-5">899€</strong>
+                            <a href="detalhe-produto/index.html?modelo=volt-horizon" class="btn btn-primary btn-sm">Ver em
+                                3D</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        
+            <!-- Produto 5 -->
+            <div class="col-12 col-md-6 col-lg-4 cartao-produto" data-nome="volt sport" data-categoria="desportiva"
+                data-preco="1099">
+                <article class="card h-100 shadow-sm p-3">
+                    <img src="assets/trotinete5.png" class="card-img-top object-fit-contain" alt="Trotinete Volt Sport"
+                        height="180">
+                    <div class="card-body d-flex flex-column px-0 pb-0">
+                        <h2 class="h5 fw-bold">Volt Sport</h2>
+                        <p class="text-muted small">Potência e controlo em cada curva.</p>
+                        <p class="small mb-2">Autonomia 55 km • 35 km/h</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+                            <strong class="fs-5">1.099€</strong>
+                            <a href="detalhe-produto/index.html?modelo=volt-sport" class="btn btn-primary btn-sm">Ver em 3D</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        
+            <!-- Produto 6 -->
+            <div class="col-12 col-md-6 col-lg-4 cartao-produto" data-nome="volt max" data-categoria="longa-autonomia"
+                data-preco="1399">
+                <article class="card h-100 shadow-sm p-3">
+                    <span class="badge bg-dark align-self-start mb-2">Novidade</span>
+                    <img src="assets/trotinete6.png" class="card-img-top object-fit-contain" alt="Trotinete Volt Max"
+                        height="180">
+                    <div class="card-body d-flex flex-column px-0 pb-0">
+                        <h2 class="h5 fw-bold">Volt Max</h2>
+                        <p class="text-muted small">A nossa viagem de sonho total.</p>
+                        <p class="small mb-2">Autonomia 80 km • 40 km/h</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+                            <strong class="fs-5">1.399€</strong>
+                            <a href="detalhe-produto/index.html?modelo=volt-max" class="btn btn-primary btn-sm">Ver em 3D</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        
         </section>
-        <footer>
-            <p><span id="total-modelos">6</span> modelos disponíveis</p>
-            <p>Precisas de uma ajuda para escolher? <a href="#quiz">Encontra a tua trotinete →</a></p>
+        <footer class="d-flex justify-content-between align-items-center border-top py-4 mt-5 text-muted small">
+            <p class="mb-0"><span id="total-modelos">6</span> modelos disponíveis</p>
+            <p class="mb-0">Precisas de uma ajuda para escolher? <a href="#quiz"
+                    class="text-decoration-none fw-semibold">Encontra a tua trotinete →</a></p>
         </footer>
-    </main>
-    <dialog id="modal-carrinho">
-        <h2>O teu carrinho está vazio</h2>
-        <p>Escolhe a tua trotinete e personaliza-a em 3D antes de avançar.</p>
-        <button type="button" id="btn-fechar-carrinho">Continuar a configurar</button>
-    </dialog>
+        </main>
+        <!-- Janela Modal Nativa do Carrinho -->
+        <dialog id="modal-carrinho" class="border-0 rounded-4 shadow p-4 text-center">
+            <h2 class="h5 fw-bold mb-2">O teu carrinho está vazio</h2>
+            <p class="text-muted small mb-4">Escolhe a tua trotinete e personaliza-a em 3D antes de avançar.</p>
+            <button type="button" id="btn-fechar-carrinho" class="btn btn-primary btn-sm px-4">Continuar a configurar</button>
+        </dialog>
     <script type="module" src="./main.js"></script>
 </body>
 </html>
