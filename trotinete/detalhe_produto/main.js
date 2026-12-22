@@ -15,10 +15,12 @@ renderer.setSize( 800 , 600 ) //alterar para img nao ficar weirdly stretched
 renderer.shadowMap.enabled = true //ver se funfa 4
 
 //posicao da camera
-camara.position.set(2.5, 1.5, 3)
+camara.position.set(1.5, 1, 2)
 
 //11. CONTROLOS DE NAVEGAÇÃO 
 let controlos = new OrbitControls( camara, renderer.domElement )
+controlos.target.set(0, 0, 0)
+controlos.update
 
 //10. GRELHA DE REFERÊNCIA
 //let grelha = new THREE.GridHelper()
