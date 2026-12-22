@@ -4,6 +4,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
 
 //8. CENA INICIAL
 let cena = new THREE.Scene()
+cena.background = new THREE.Color('#f4f4f6')
 //let camara = new THREE.PerspectiveCamera( 70, 800 / 600, 0.1, 500 )//substituir os valores estaticos pelo tamanho total da janela
 let camara = new THREE.PerspectiveCamera( 70, 800 / 600, 0.1, 500 ) //FOV, aspect ratio, 500?? dunno
 let meuCanvas = document.getElementById( 'meuCanvas' )
@@ -14,20 +15,23 @@ renderer.setSize( 800 , 600 ) //alterar para img nao ficar weirdly stretched
 renderer.shadowMap.enabled = true //ver se funfa 4
 
 //posicao da camera
-camara.position.set(6, 4, 7)
+camara.position.set(2.5, 1.5, 3)
 
 //11. CONTROLOS DE NAVEGAÇÃO 
 let controlos = new OrbitControls( camara, renderer.domElement )
 
 //10. GRELHA DE REFERÊNCIA
-let grelha = new THREE.GridHelper()
-cena.add( grelha )
+//let grelha = new THREE.GridHelper()
+//cena.add( grelha )
 
 //14. ILUMINAÇÃO  //TEM DIFERENCA COLOCAR A LUZ ANTES OU DEPOIS DE MOSTRAR A CENA????
 const luzDirecional = new THREE.PointLight( "white" ); //point light?
 luzDirecional.position.set( 5, 3, 5 ); //aponta na direção de (0, 0, 0)
 luzDirecional.intensity= 30
 luzDirecional.castShadow = true //ver se funfa
+
+const luzAmbiente = new THREE.AmbientLight('white', 1.5)
+cena.add(luzAmbiente)
 
 //6.2 criar relocio e mixer
 //construtores globais
