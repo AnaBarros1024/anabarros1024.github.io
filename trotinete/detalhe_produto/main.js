@@ -73,7 +73,8 @@ carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
     console.log(o.name) //claudio: debug
     if (o.isMesh) { o.castShadow = true; o.receiveShadow = true }
     if (o.name.startsWith('Slide_Pessoa') || o.name.startsWith('Slide_Escadas')) {
-      slideObjs.push(o)   // array global
+        o.visible = false
+        slideObjs.push(o)   // array global
     }
   })
 
