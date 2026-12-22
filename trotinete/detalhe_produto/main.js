@@ -112,7 +112,7 @@ function fbtn_play() { //ver se funfa //debug
     acao2.play()
     //da para usar reset() para repor animacao ao estado inicial
 }
-btn_play.addEventListener('click', fbtn_play)
+//btn_play.addEventListener('click', fbtn_play) //COMENTEI POIS ESTAVA A DAR ERRO NA CONSOLA
 
 function fbtn_pause() { //ver se funfa //debug
     //flag_pause = true //inverte flag
