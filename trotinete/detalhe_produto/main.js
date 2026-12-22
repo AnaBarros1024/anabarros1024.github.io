@@ -119,14 +119,14 @@ function fbtn_pause() { //ver se funfa //debug
     acao.paused = true
     acao2.paused = true
 }
-btn_pause.addEventListener('click', fbtn_pause)
+//btn_pause.addEventListener('click', fbtn_pause)
 
 function fbtn_stop() { //ver se funfa //debug
     //flag_stop = true //inverte flag
     acao.stop()
     acao2.stop()
 }
-btn_stop.addEventListener('click', fbtn_stop)
+//btn_stop.addEventListener('click', fbtn_stop)
 
 function fbtn_reverse() { //ver se funfa //debug
     if (timeScale == -1) {
@@ -142,7 +142,7 @@ function fbtn_reverse() { //ver se funfa //debug
     flag_reverse = !flag_reverse //inverte flag
         
 }
-btn_reverse.addEventListener('click', fbtn_reverse)
+//btn_reverse.addEventListener('click', fbtn_reverse)
 
 //this.value = '1'
 function fmenu_loop() {
@@ -167,7 +167,7 @@ function fmenu_loop() {
             break
     }
 }
-menu_loop.addEventListener('change',fmenu_loop) //syntax: https://stackoverflow.com/questions/29269948/trigger-event-when-selecting-in-a-dropdown-javascript-eventlistener
+//menu_loop.addEventListener('change',fmenu_loop) //syntax: https://stackoverflow.com/questions/29269948/trigger-event-when-selecting-in-a-dropdown-javascript-eventlistener
 
 cena.add( luzDirecional );
 
