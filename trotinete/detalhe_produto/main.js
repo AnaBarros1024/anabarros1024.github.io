@@ -19,8 +19,6 @@ camara.position.set(1.5, 1, 2)
 
 //11. CONTROLOS DE NAVEGAÇÃO 
 let controlos = new OrbitControls( camara, renderer.domElement )
-controlos.target.set(0, 0, 0)
-controlos.update
 
 //10. GRELHA DE REFERÊNCIA
 //let grelha = new THREE.GridHelper()
@@ -89,6 +87,18 @@ carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
   })
 
   clipes = gltf.animations
+    let trotinete = gltf.scene.getObjectByName('00_|_TROTINETA_ROOT') || gltf.scene
+    let caixa = new THREE.Box3().setFromObject(trotinete)
+    let centro = caixa.getCenter(new THREE.Vector3())
+    let tamanho = caixa.getSize(new THREE.Vector3())
+
+    controlos.target.copy(centro)
+    camara.position.set(
+        centro.x + tamanho.x * 1.2,
+        centro.y + tamanho.y * 0.4,
+        centro.z + tamanho.z * 1.8
+    )
+    controlos.update()
 })
 
 function tocar(nome) {
