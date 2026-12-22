@@ -36,9 +36,12 @@ let relogio = new THREE.Clock() //se trocar de Clock() para Timer() a animacao p
 let misturador =  new THREE.AnimationMixer(cena)
 let animationClip = THREE.AnimationClip
 
+/*
+//claudio: old botoes estaticos, pediu para tirar
 let clipe = null //para nao der erro de not defined
 let acao = null
 let acao2 = null //tem como associar 2 animacoes a mesma variavel/objeto
+*/
 
 let btn_play = document.getElementById('btn_play')
 let btn_pause = document.getElementById('btn_pause')
@@ -55,37 +58,36 @@ let is_paused = false //comeca parado
 let timeScale = 1 //default comeca a 1
 let contaIteracoesDoLoad = 0 //debug
 
-let carregador = new GLTFLoader()
-carregador.load(
- './blender/ficheiro_gltf/cena-rotZ-LocY-LocZ.gltf', //alterar para dar match ao caminho certo
- function ( gltf ) {
- cena.add( gltf.scene )
-    //contaIteracoesDoLoad++ //debug
-        clipe = THREE.AnimationClip.findByName( gltf.animations, 'LocY' ) //ver se funfa
-        acao = misturador.clipAction( clipe )
-        //acao.play() //associar ao botao
-        misturador.update( relogio.getDelta() )
+//claudio: para gerar os botoes das diferentes animacoes
+let clipes = []
+let acaoAtual = null
+let slideObjs = []
 
-        clipe = THREE.AnimationClip.findByName( gltf.animations, 'RotZ' ) //ver se funfa
-        acao2 = misturador.clipAction( clipe )
-        //acao2.play() //associar ao botao
-        misturador.update( relogio.getDelta() )
+let carregador = new GLTFLoader() //claudio: misturando traverse() com animations
+carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
+  cena.add(gltf.scene)
+  console.log(gltf.animations.map(a => a.name)) //claudio: debug
 
-        //preguica de fazer a ultima animacao
+  // 1. objetos: guardar referências e sombras
+  gltf.scene.traverse(function (o) {
+    console.log(o.name) //claudio: debug
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true }
+    if (o.name.startsWith('Slide_Pessoa') || o.name.startsWith('Slide_Escadas')) {
+      slideObjs.push(o)   // array global
+    }
+  })
 
-        /*
-        //nao precisa pois nao defini frame rate
-        delta += relogio.getDelta()
-        if (delta < latencia_minima)
-        return;
-        misturador.update(Math.floor(delta / latencia_minima)* latencia_minima)
-        renderer.render(cena, camara)
-        delta = delta % latencia_minima
-        */
+  // 2. animações: um clipe por botão
+  clipes = gltf.animations
+})
 
-    
- }
-)
+function tocar(nome) {
+  const clipe = THREE.AnimationClip.findByName(clipes, nome)
+  if (acaoAtual) acaoAtual.stop()
+  acaoAtual = misturador.clipAction(clipe)
+  acaoAtual.play()
+  slideObjs.forEach(o => o.visible = (nome === 'Slide'))
+}
 
 
 //funcionalidade botoes funcoes
@@ -98,6 +100,8 @@ btn_play.addEventListener('click', fbtn_inverter_flag(flag_play)) //AO CHAMAR A 
 */
 
 //so mexem com as vars que comecam com "flag_" -> is_paused deve ser mudado dentro da funcao animar
+
+//claudio: ainda nao meti no claudio essas funcoes old -> prolly vai estar partido por agora
 function fbtn_play() { //ver se funfa //debug
     //flag_play = true //inverte flag -> nao vou mais usar flag ig
     //mal otimizado but who cares
@@ -171,7 +175,7 @@ function animar() {
     contaIteracoesDoLoad++ //debug
     requestAnimationFrame( animar )
     renderer.render( cena, camara )
-    misturador.update( relogio.getDelta() ) //ver se eh para colocar aqui
+    misturador.update( relogio.getDelta() )
     //flags aqui pois eh esse que atualiza
     /*
     if (flag_play) {
