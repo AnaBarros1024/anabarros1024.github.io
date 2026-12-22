@@ -94,9 +94,9 @@ carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
 
     controlos.target.copy(centro)
     camara.position.set(
-        centro.x + tamanho.x * 1.2,
-        centro.y + tamanho.y * 0.4,
-        centro.z + tamanho.z * 1.8
+        centro.x + tamanho.x * 0.85,
+        centro.y + tamanho.y * 0.25,
+        centro.z + tamanho.z * 1.15
     )
     controlos.update()
 })
