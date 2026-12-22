@@ -104,10 +104,10 @@
       </aside>
     </div>
   </main>
-  <dialog id="modal-carrinho" class="border rounded-3 shadow p-4 bg-body text-body">
-    <h2 class="h5 fw-bold mb-3">O teu carrinho</h2>
-    <p id="texto-carrinho" class="text-body-secondary mb-4">O teu carrinho está vazio.</p>
-    <button type="button" id="btn-fechar-carrinho" class="btn btn-secondary btn-sm">Fechar</button>
+  <dialog id="modal-carrinho" class="border-0 rounded-4 shadow p-4 text-center">
+    <h2 class="h5 fw-bold mb-2">O teu carrinho está vazio</h2>
+    <p class="text-muted small mb-4">Escolhe a tua trotinete e personaliza-a em 3D antes de avançar.</p>
+    <button type="button" id="btn-fechar-carrinho" class="btn btn-primary btn-sm px-4">Continuar a configurar</button>
   </dialog>
   <script type="importmap">
     {
@@ -117,6 +117,7 @@
       }
     }
   </script>
+  <script src="../carrinho.js"></script>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
