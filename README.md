@@ -2,6 +2,23 @@
 # github stuff
 1. [vid - baby steps guide for page hosting on github](https://youtu.be/o5g-lUuFgpg?si=IY351B_K5bnUBQK9)
 2. ver se tem problemas com a file que estava hidden (node_modules/.package-lock.json -> node_modules/package-lock.json)
+## Git clone
+``` bash
+cd /caminho/da/pasta
+git clone URL_DO_REPOSITORIO
+cd NOME_DA_PASTA
+code .
+```
+## Git funfando
+``` bash
+git status
+git pull
+#se tiver "overwrite local changes" claudio disse para fazer:
+#`git stash`, `git pull`, `git stash pop` and fix any conflicts it reports.
+git commit -m "Update trotinete animations"
+git push
+```
+
 # Análise de utilizadores e tarefas 12.5%
 responsável: Ana
 ficha 5
