@@ -61,24 +61,27 @@ let contaIteracoesDoLoad = 0 //debug
 //claudio: para gerar os botoes das diferentes animacoes
 let clipes = []
 let acaoAtual = null
-let slideObjs = []
+let cenarios = {
+  Andar: null,
+  Circulo: null,
+  Guiador50: null,
+  Slide: null
+}
 
-let carregador = new GLTFLoader() //claudio: misturando traverse() com animations
+let carregador = new GLTFLoader()
 carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
   cena.add(gltf.scene)
-  console.log(gltf.animations.map(a => a.name)) //claudio: debug
 
-  // 1. objetos: guardar referências e sombras
   gltf.scene.traverse(function (o) {
-    console.log(o.name) //claudio: debug
     if (o.isMesh) { o.castShadow = true; o.receiveShadow = true }
-    if (o.name.startsWith('Slide_Pessoa') || o.name.startsWith('Slide_Escadas')) {
-        o.visible = false
-        slideObjs.push(o)   // array global
-    }
+
+    // Esconde logo todos os cenários extras quando a página abre
+    if (o.name === 'Andar_Cenario') { cenarios.Andar = o; o.visible = false }
+    if (o.name === 'Circulo_Cenario') { cenarios.Circulo = o; o.visible = false }
+    if (o.name === 'Guiador50_Cenario') { cenarios.Guiador50 = o; o.visible = false }
+    if (o.name === 'Slide_Cenario') { cenarios.Slide = o; o.visible = false }
   })
 
-  // 2. animações: um clipe por botão
   clipes = gltf.animations
 })
 
@@ -87,7 +90,12 @@ function tocar(nome) {
   if (acaoAtual) acaoAtual.stop()
   acaoAtual = misturador.clipAction(clipe)
   acaoAtual.play()
-  slideObjs.forEach(o => o.visible = (nome === 'Slide'))
+
+  // Esconde todos os cenários e só mostra o da animação atual
+  if (cenarios.Andar) cenarios.Andar.visible = (nome === 'Andar')
+  if (cenarios.Circulo) cenarios.Circulo.visible = (nome === 'Circulo')
+  if (cenarios.Guiador50) cenarios.Guiador50.visible = (nome === 'Guiador50')
+  if (cenarios.Slide) cenarios.Slide.visible = (nome === 'Slide')
 }
 
 
