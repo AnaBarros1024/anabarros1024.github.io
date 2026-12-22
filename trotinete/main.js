@@ -5,11 +5,6 @@ let grelhaProdutos = document.getElementById('grelha-produtos');
 let cartoesProduto = Array.from(document.querySelectorAll('.cartao-produto'));
 let totalModelosSpan = document.getElementById('total-modelos');
 
-//Carrinho
-let modalCarrinho = document.getElementById('modal-carrinho');
-let btnAbrirCarrinho = document.getElementById('btn-abrir-carrinho');
-let btnFecharCarrinho = document.getElementById('btn-fechar-carrinho');
-
 // Variável global para guardar o filtro ativo
 let categoriaAtiva = 'todas';
 
@@ -72,13 +67,4 @@ selectOrdenar.addEventListener('change', function () {
   cartoesOrdenados.forEach(function (cartao) {
     grelhaProdutos.appendChild(cartao);
   });
-});
-
-//Abrir e fechar o modelo do carrinho
-btnAbrirCarrinho.addEventListener('click', function () {
-  modalCarrinho.showModal();
-});
-
-btnFecharCarrinho.addEventListener('click', function () {
-  modalCarrinho.close();
 });
