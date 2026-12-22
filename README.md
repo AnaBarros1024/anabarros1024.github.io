@@ -8,6 +8,8 @@ cd /caminho/da/pasta
 git clone URL_DO_REPOSITORIO
 cd NOME_DA_PASTA
 code .
+git config --global user.name "O Teu Nome"
+git config --global user.email "o_teu_email@exemplo.com"
 ```
 ## Git funfando
 ``` bash
