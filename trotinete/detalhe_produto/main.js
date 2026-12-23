@@ -102,9 +102,9 @@ btnTema.addEventListener('click', () => {
         // Mudar para Dark
         htmlElement.setAttribute('data-bs-theme', 'dark');
         btnTema.textContent = 'Modo claro';
-        cena.background = new THREE.Color('#2b3035'); // Cinzento escuro de estúdio (melhor contraste)
-        luzAmbiente.intensity = 2.2; // Dá mais visibilidade aos detalhes pretos
-        luzTraseira.intensity = 2.5; // Destaca o contorno da trotinete
+        cena.background = new THREE.Color('#dde1e6'); // Cinzento escuro de estúdio (melhor contraste)
+        luzAmbiente.intensity = 1.6; // Dá mais visibilidade aos detalhes pretos
+        luzTraseira.intensity = 1.5; // Destaca o contorno da trotinete
     } else {
         // Mudar para Light
         htmlElement.setAttribute('data-bs-theme', 'light');
