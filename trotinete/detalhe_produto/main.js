@@ -19,10 +19,16 @@ camara.position.set(1.5, 1, 2);
 let controlos = new OrbitControls(camara, renderer.domElement);
 
 // ILUMINAÇÃO
-const luzDirecional = new THREE.PointLight('white', 30);
+// ILUMINAÇÃO (podes ajustar assim para destacar melhor a trotinete)
+const luzDirecional = new THREE.PointLight('white', 40);
 luzDirecional.position.set(5, 3, 5);
 luzDirecional.castShadow = true;
 cena.add(luzDirecional);
+
+// Luz extra por trás para dar brilho nas arestas (rim light)
+const luzTraseira = new THREE.DirectionalLight('white', 1.5);
+luzTraseira.position.set(-5, 4, -5);
+cena.add(luzTraseira);
 
 const luzAmbiente = new THREE.AmbientLight('white', 1.5);
 cena.add(luzAmbiente);
@@ -96,12 +102,16 @@ btnTema.addEventListener('click', () => {
         // Mudar para Dark
         htmlElement.setAttribute('data-bs-theme', 'dark');
         btnTema.textContent = 'Modo claro';
-        cena.background = new THREE.Color('#1a1a1a'); // Fundo escuro para o 3D
+        cena.background = new THREE.Color('#2b3035'); // Cinzento escuro de estúdio (melhor contraste)
+        luzAmbiente.intensity = 2.2; // Dá mais visibilidade aos detalhes pretos
+        luzTraseira.intensity = 2.5; // Destaca o contorno da trotinete
     } else {
         // Mudar para Light
         htmlElement.setAttribute('data-bs-theme', 'light');
         btnTema.textContent = 'Modo escuro';
-        cena.background = new THREE.Color('#f4f4f6'); // Fundo claro para o 3D
+        cena.background = new THREE.Color('#f4f4f6'); // Fundo claro
+        luzAmbiente.intensity = 1.5;
+        luzTraseira.intensity = 1.5;
     }
 });
 
