@@ -17,6 +17,7 @@ camara.position.set(1.5, 1, 2);
 
 // CONTROLOS DE NAVEGAÇÃO 
 let controlos = new OrbitControls(camara, renderer.domElement);
+let modeloTrotinete = null;
 
 // ILUMINAÇÃO
 // ILUMINAÇÃO (podes ajustar assim para destacar melhor a trotinete)
@@ -65,6 +66,7 @@ carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
   clipes = gltf.animations;
 
   let trotinete = gltf.scene.getObjectByName('00_|_TROTINETA_ROOT') || gltf.scene;
+  modeloTrotinete = trotinete;
   let caixa = new THREE.Box3().setFromObject(trotinete);
   let centro = caixa.getCenter(new THREE.Vector3());
   let tamanho = caixa.getSize(new THREE.Vector3());
@@ -114,6 +116,27 @@ btnTema.addEventListener('click', () => {
         luzTraseira.intensity = 1.5;
     }
 });
+
+function mudarCor(corHex) {
+  if (modeloTrotinete == null) return;
+
+  let novaCor = new THREE.Color(corHex);
+
+  modeloTrotinete.traverse(function (elemento) {
+    if (elemento.isMesh && elemento.material) {
+      elemento.material.color = novaCor;
+    }
+  });
+}
+
+let botoesCor = document.querySelectorAll('.btn-cor');
+
+for (let i = 0; i < botoesCor.length; i++) {
+  botoesCor[i].addEventListener('click', function () {
+    let corEscolhida = this.getAttribute('data-cor');
+    mudarCor(corEscolhida);
+  });
+}
 
 // LOOP DE RENDERIZAÇÃO
 function animar() {
