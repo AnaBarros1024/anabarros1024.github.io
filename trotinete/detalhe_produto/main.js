@@ -67,6 +67,9 @@ carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
   });
 
   clipes = gltf.animations;
+  for (let i = 0; i < clipes.length; i++) {
+    console.log('Animação:', clipes[i].name);
+  }
 
   let trotinete = gltf.scene.getObjectByName('00_|_TROTINETA_ROOT') || gltf.scene;
   modeloTrotinete = trotinete;
@@ -86,18 +89,60 @@ carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
   alvoInicial.copy(controlos.target);
 });
 
+//funcão para parar animações
+function pararAnimacoes() {
+  if (acaoAtual) {
+    acaoAtual.stop();
+    acaoAtual = null;
+  }
+
+  // Volta a repor todas as peças à posição original (frame 0)
+  misturador.stopAllAction();
+
+  // Esconde todos os cenários das animações
+  if (cenarios.Andar) cenarios.Andar.visible = false;
+  if (cenarios.Circulo) cenarios.Circulo.visible = false;
+  if (cenarios.Guiador50) cenarios.Guiador50.visible = false;
+  if (cenarios.Slide) cenarios.Slide.visible = false;
+}
+
 // FUNÇÃO PARA TOCAR ANIMAÇÕES
 function tocar(nome) {
-  const clipe = THREE.AnimationClip.findByName(clipes, nome);
-  if (acaoAtual) acaoAtual.stop();
+  let clipe = THREE.AnimationClip.findByName(clipes, nome);
+  if (!clipe) {
+    console.warn('Animação não encontrada:', nome);
+    return;
+  }
+
+  pararAnimacoes();
+
   acaoAtual = misturador.clipAction(clipe);
+  acaoAtual.reset();
   acaoAtual.play();
 
-  // Esconde todos os cenários e só mostra o da animação atual
+  // Mostra só o cenário da animação atual
   if (cenarios.Andar) cenarios.Andar.visible = (nome === 'Andar');
   if (cenarios.Circulo) cenarios.Circulo.visible = (nome === 'Circulo');
   if (cenarios.Guiador50) cenarios.Guiador50.visible = (nome === 'Guiador50');
   if (cenarios.Slide) cenarios.Slide.visible = (nome === 'Slide');
+
+  // Enquadra a câmara automaticamente ao cenário da animação
+  let alvo = cenarios[nome] || modeloTrotinete;
+  if (alvo) {
+    let caixa = new THREE.Box3().setFromObject(alvo);
+    let centro = caixa.getCenter(new THREE.Vector3());
+    let tamanho = caixa.getSize(new THREE.Vector3());
+
+    let distancia = Math.max(tamanho.x, tamanho.y, tamanho.z) * 1.2;
+
+    controlos.target.copy(centro);
+    camara.position.set(
+      centro.x + distancia * 0.7,
+      centro.y + distancia * 0.5,
+      centro.z + distancia * 0.9
+    );
+    controlos.update();
+  }
 }
 
 const btnTema = document.getElementById('btn-tema');
@@ -170,6 +215,9 @@ let btnCamaraRodas = document.getElementById('btn-camara-rodas');
 
 btnCamaraGeral.addEventListener('click', function () {
   if (modeloTrotinete == null) return;
+
+  pararAnimacoes();
+
   controlos.target.copy(alvoInicial);
   camara.position.copy(posicaoCamaraInicial);
   controlos.update();
@@ -181,6 +229,33 @@ btnCamaraGuiador.addEventListener('click', function () {
 
 btnCamaraRodas.addEventListener('click', function () {
   focarPeca('Dianteira_|_pneu', 0.5, 0.2, 0.6);
+});
+
+//botoes das animações
+let btnDobrar = document.getElementById('btn-dobrar');
+let btnCirculo = document.getElementById('btn-circulo');
+let btnAndar = document.getElementById('btn-andar');
+let btnVirar = document.getElementById('btn-virar');
+let btnManobra = document.getElementById('btn-manobra');
+
+btnDobrar.addEventListener('click', function () {
+  tocar('Circulo');
+});
+
+btnCirculo.addEventListener('click', function () {
+  tocar('Circulo');
+});
+
+btnAndar.addEventListener('click', function () {
+  tocar('Andar');
+});
+
+btnVirar.addEventListener('click', function () {
+  tocar('Guiador50');
+});
+
+btnManobra.addEventListener('click', function () {
+  tocar('Slide');
 });
 
 // LOOP DE RENDERIZAÇÃO
