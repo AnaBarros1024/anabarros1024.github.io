@@ -1,6 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+import { RGBELoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/RGBELoader.js';
 
 // CENA INICIAL
 let cena = new THREE.Scene();
@@ -51,8 +52,19 @@ let cenarios = {
   Slide: null
 };
 
+// Chão invisível para apanhar a sombra da trotinete
+let chaoGeometria = new THREE.PlaneGeometry(10, 10);
+let chaoMaterial = new THREE.ShadowMaterial({ opacity: 0.35 });
+let chao = new THREE.Mesh(chaoGeometria, chaoMaterial);
+chao.rotation.x = -Math.PI / 2;
+chao.position.y = 0; // Se as rodas estiverem a flutuar ou enterradas, ajusta este valor
+chao.receiveShadow = true;
+cena.add(chao);
+
 // CARREGAMENTO DO MODELO GLTF
 let carregador = new GLTFLoader();
+let rgbeLoader = new RGBELoader();
+
 carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
   cena.add(gltf.scene);
 
@@ -263,6 +275,32 @@ btnVirar.addEventListener('click', function () {
 
 btnManobra.addEventListener('click', function () {
   tocar('Slide');
+});
+
+//mudar o ambiente
+function mudarAmbienteHDR(caminho) {
+  rgbeLoader.load(caminho, function (textura) {
+    textura.mapping = THREE.EquirectangularReflectionMapping;
+    cena.background = textura;
+    cena.environment = textura;
+  });
+}
+
+let selectAmbiente = document.getElementById('select-ambiente');
+
+selectAmbiente.addEventListener('change', function () {
+  let escolha = this.value;
+
+  if (escolha === 'estudio') {
+    cena.background = new THREE.Color('#f4f4f6');
+    cena.environment = null;
+  } else if (escolha === 'cidade') {
+    mudarAmbienteHDR('../assets/city.hdr');
+  } else if (escolha === 'parque') {
+    mudarAmbienteHDR('../assets/park.hdr');
+  } else if (escolha === 'praia') {
+    mudarAmbienteHDR('../assets/beach.hdr');
+  }
 });
 
 // LOOP DE RENDERIZAÇÃO
