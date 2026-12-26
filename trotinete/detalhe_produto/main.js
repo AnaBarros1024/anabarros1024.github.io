@@ -54,7 +54,7 @@ carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
   cena.add(gltf.scene);
 
   gltf.scene.traverse(function (o) {
-    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; console.log('Peça:', o.name, '| Material:', o.material.name);}
 
     // Esconde todos os cenários extras quando a página abre
     if (o.name === 'Andar_Cenario') { cenarios.Andar = o; o.visible = false; }
@@ -123,7 +123,7 @@ function mudarCor(corHex) {
   let novaCor = new THREE.Color(corHex);
 
   modeloTrotinete.traverse(function (elemento) {
-    if (elemento.isMesh && elemento.material) {
+    if (elemento.isMesh && elemento.material && elemento.material.name.includes('Grafite metalizado')) {
       elemento.material.color = novaCor;
     }
   });
