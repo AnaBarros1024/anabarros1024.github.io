@@ -19,6 +19,9 @@ camara.position.set(1.5, 1, 2);
 let controlos = new OrbitControls(camara, renderer.domElement);
 let modeloTrotinete = null;
 
+let posicaoCamaraInicial = new THREE.Vector3();
+let alvoInicial = new THREE.Vector3();
+
 // ILUMINAÇÃO
 // ILUMINAÇÃO (podes ajustar assim para destacar melhor a trotinete)
 const luzDirecional = new THREE.PointLight('white', 40);
@@ -78,6 +81,9 @@ carregador.load('./blender/ficheiro_gltf/Trotinete.gltf', function (gltf) {
       centro.z + tamanho.z * 1.15
   );
   controlos.update();
+
+  posicaoCamaraInicial.copy(camara.position);
+  alvoInicial.copy(controlos.target);
 });
 
 // FUNÇÃO PARA TOCAR ANIMAÇÕES
@@ -117,6 +123,7 @@ btnTema.addEventListener('click', () => {
     }
 });
 
+//mudar a cor
 function mudarCor(corHex) {
   if (modeloTrotinete == null) return;
 
@@ -137,6 +144,44 @@ for (let i = 0; i < botoesCor.length; i++) {
     mudarCor(corEscolhida);
   });
 }
+
+//mudar a posição da camara(guiador, rodas, repor 360º)
+function focarPeca(nomePeca, offsetX, offsetY, offsetZ) {
+  if (modeloTrotinete == null) return;
+
+  let peca = modeloTrotinete.getObjectByName(nomePeca);
+  if (!peca) return;
+
+  let caixa = new THREE.Box3().setFromObject(peca);
+  let centro = caixa.getCenter(new THREE.Vector3());
+
+  controlos.target.copy(centro);
+  camara.position.set(
+    centro.x + offsetX,
+    centro.y + offsetY,
+    centro.z + offsetZ
+  );
+  controlos.update();
+}
+
+let btnCamaraGeral = document.getElementById('btn-camara-geral');
+let btnCamaraGuiador = document.getElementById('btn-camara-guiador');
+let btnCamaraRodas = document.getElementById('btn-camara-rodas');
+
+btnCamaraGeral.addEventListener('click', function () {
+  if (modeloTrotinete == null) return;
+  controlos.target.copy(alvoInicial);
+  camara.position.copy(posicaoCamaraInicial);
+  controlos.update();
+});
+
+btnCamaraGuiador.addEventListener('click', function () {
+  focarPeca('Guiador_|_visor', 0.4, 0.2, 0.5);
+});
+
+btnCamaraRodas.addEventListener('click', function () {
+  focarPeca('Dianteira_|_pneu', 0.5, 0.2, 0.6);
+});
 
 // LOOP DE RENDERIZAÇÃO
 function animar() {
