@@ -127,21 +127,28 @@ function tocar(nome) {
   if (cenarios.Slide) cenarios.Slide.visible = (nome === 'Slide');
 
   // Enquadra a câmara automaticamente ao cenário da animação
-  let alvo = cenarios[nome] || modeloTrotinete;
-  if (alvo) {
-    let caixa = new THREE.Box3().setFromObject(alvo);
-    let centro = caixa.getCenter(new THREE.Vector3());
-    let tamanho = caixa.getSize(new THREE.Vector3());
-
-    let distancia = Math.max(tamanho.x, tamanho.y, tamanho.z) * 1.2;
-
-    controlos.target.copy(centro);
-    camara.position.set(
-      centro.x + distancia * 0.7,
-      centro.y + distancia * 0.5,
-      centro.z + distancia * 0.9
-    );
+  if (nome === 'Guiador50') {
+    // Na animação do guiador, foca na trotinete e não nas linhas guia
+    controlos.target.copy(alvoInicial);
+    camara.position.copy(posicaoCamaraInicial);
     controlos.update();
+  } else {
+    let alvo = cenarios[nome] || modeloTrotinete;
+    if (alvo) {
+      let caixa = new THREE.Box3().setFromObject(alvo);
+      let centro = caixa.getCenter(new THREE.Vector3());
+      let tamanho = caixa.getSize(new THREE.Vector3());
+
+      let distancia = Math.max(tamanho.x, tamanho.y, tamanho.z) * 1.2;
+
+      controlos.target.copy(centro);
+      camara.position.set(
+        centro.x + distancia * 0.7,
+        centro.y + distancia * 0.5,
+        centro.z + distancia * 0.9
+      );
+      controlos.update();
+    }
   }
 }
 
