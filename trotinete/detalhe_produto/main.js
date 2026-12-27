@@ -22,6 +22,7 @@ let modeloTrotinete = null;
 
 let posicaoCamaraInicial = new THREE.Vector3();
 let alvoInicial = new THREE.Vector3();
+let corSelecionada = 'Grafite metalizado'; // Cor inicial/padrão
 
 // ILUMINAÇÃO
 // ILUMINAÇÃO (podes ajustar assim para destacar melhor a trotinete)
@@ -227,6 +228,7 @@ let botoesCor = document.querySelectorAll('.btn-cor');
 for (let i = 0; i < botoesCor.length; i++) {
   botoesCor[i].addEventListener('click', function () {
     let corEscolhida = this.getAttribute('data-cor');
+    corSelecionada = this.getAttribute('title') || corEscolhida;
     mudarCor(corEscolhida);
   });
 }
@@ -326,6 +328,35 @@ selectAmbiente.addEventListener('change', function () {
     mudarAmbienteHDR('../assets/beach.hdr');
   }
 });
+
+//função de adicionar ao carrinho
+let btnAdicionarCarrinho = document.getElementById('btn-adicionar-carrinho');
+
+if (btnAdicionarCarrinho) {
+  btnAdicionarCarrinho.addEventListener('click', function () {
+    let produto = {
+      nome: 'VoltX Trotinete Elétrica',
+      preco: 499, // Ajusta para o preço real da tua trotinete
+      detalhes: `Cor: ${corSelecionada}`
+    };
+
+    if (typeof adicionarAoCarrinho === 'function') {
+      adicionarAoCarrinho(produto);
+
+      // Feedback visual rápido no botão
+      let textoOriginal = btnAdicionarCarrinho.textContent;
+      btnAdicionarCarrinho.textContent = 'Adicionado ao carrinho ✓';
+      btnAdicionarCarrinho.disabled = true;
+
+      setTimeout(function () {
+        btnAdicionarCarrinho.textContent = textoOriginal;
+        btnAdicionarCarrinho.disabled = false;
+      }, 1500);
+    } else {
+      console.error('Função adicionarAoCarrinho não encontrada. Verifica se o carrinho.js está carregado no HTML.');
+    }
+  });
+}
 
 // LOOP DE RENDERIZAÇÃO
 function animar() {
