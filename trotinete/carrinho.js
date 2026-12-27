@@ -22,7 +22,7 @@ if (btnAbrirCarrinho) {
         modalCarrinho.showModal();
       }
     } else {
-      if (window.location.pathname.includes('/detalhe-produto/')) {
+      if (window.location.pathname.includes('/detalhe_produto/')) {
         window.location.href = '../carrinho.html';
       } else {
         window.location.href = './carrinho.html';
