@@ -61,6 +61,28 @@ chao.position.y = 0; // Se as rodas estiverem a flutuar ou enterradas, ajusta es
 chao.receiveShadow = true;
 cena.add(chao);
 
+//função para voltar pro fundo principal
+function voltarEstudio() {
+    if (selectAmbiente && selectAmbiente.value !== 'estudio') {
+        selectAmbiente.value = 'estudio';
+    }
+
+    const modoEscuro = htmlElement.getAttribute('data-bs-theme') === 'dark';
+
+    if (modoEscuro) {
+        cena.background = new THREE.Color('#dde1e6');
+        luzAmbiente.intensity = 1.6;
+        luzTraseira.intensity = 1.5;
+    } else {
+        cena.background = new THREE.Color('#f4f4f6');
+        luzAmbiente.intensity = 1.5;
+        luzTraseira.intensity = 1.5;
+    }
+
+    cena.environment = null;
+    cena.backgroundBlurriness = 0;
+}
+
 // CARREGAMENTO DO MODELO GLTF
 let carregador = new GLTFLoader();
 let rgbeLoader = new RGBELoader();
@@ -127,6 +149,7 @@ function tocar(nome) {
   }
 
   pararAnimacoes();
+  voltarEstudio();
 
   acaoAtual = misturador.clipAction(clipe);
   acaoAtual.reset();
@@ -174,16 +197,15 @@ btnTema.addEventListener('click', () => {
         // Mudar para Dark
         htmlElement.setAttribute('data-bs-theme', 'dark');
         btnTema.textContent = 'Modo claro';
-        cena.background = new THREE.Color('#dde1e6'); // Cinzento escuro de estúdio (melhor contraste)
-        luzAmbiente.intensity = 1.6; // Dá mais visibilidade aos detalhes pretos
-        luzTraseira.intensity = 1.5; // Destaca o contorno da trotinete
     } else {
         // Mudar para Light
         htmlElement.setAttribute('data-bs-theme', 'light');
         btnTema.textContent = 'Modo escuro';
-        cena.background = new THREE.Color('#f4f4f6'); // Fundo claro
-        luzAmbiente.intensity = 1.5;
-        luzTraseira.intensity = 1.5;
+    }
+
+    // Só aplica a cor e luz do estúdio se não estiver num ambiente 360º
+    if (selectAmbiente.value === 'estudio') {
+        voltarEstudio();
     }
 });
 
@@ -212,6 +234,7 @@ for (let i = 0; i < botoesCor.length; i++) {
 //mudar a posição da camara(guiador, rodas, repor 360º)
 function focarPeca(nomePeca, offsetX, offsetY, offsetZ) {
   if (modeloTrotinete == null) return;
+  voltarEstudio();
 
   let peca = modeloTrotinete.getObjectByName(nomePeca);
   if (!peca) return;
@@ -236,6 +259,7 @@ btnCamaraGeral.addEventListener('click', function () {
   if (modeloTrotinete == null) return;
 
   pararAnimacoes();
+  voltarEstudio();
 
   controlos.target.copy(alvoInicial);
   camara.position.copy(posicaoCamaraInicial);
